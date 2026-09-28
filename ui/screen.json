@@ -1,0 +1,9 @@
+{ "type": "page", "title": "Front Desk", "onInit": { "type": "tool", "tool": "queue.state" },
+  "content": { "type": "center",
+    "child": { "type": "linear", "direction": "vertical", "spacing": 16, "alignment": "center", "children": [
+      { "type": "text", "text": "NOW SERVING", "style": { "fontSize": 18, "letterSpacing": 4, "color": "#6b7280" } },
+      { "type": "text", "text": "{{now}}", "style": { "fontSize": 96, "fontWeight": "bold", "color": "#111827" } },
+      { "type": "text", "text": "{{waiting}} waiting · issued {{issued}}", "style": { "fontSize": 20, "color": "#6b7280" } },
+      { "type": "linear", "direction": "horizontal", "spacing": 12, "children": [
+        { "type": "button", "label": "Call next", "onTap": { "type": "tool", "tool": "queue.next" } },
+        { "type": "button", "label": "Take a ticket", "onTap": { "type": "tool", "tool": "queue.take" } } ] } ] } } }
