@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -15,9 +14,11 @@ import 'package:mcp_server/mcp_server.dart';
 /// second half: the number on the display is the counter's number, not a copy
 /// the client is keeping.
 void main(List<String> args) async {
+  // Relative paths below are the server folder's, wherever the server is started from.
+  Directory.current = File.fromUri(Platform.script).parent.parent;
   const config = McpServerConfig(
     name: 'Front Desk',
-    version: '1.0.0',
+    version: '1.0.1',
     capabilities: ServerCapabilities(
       tools: ToolsCapability(listChanged: true),
       resources: ResourcesCapability(listChanged: true, subscribe: true),
@@ -27,7 +28,10 @@ void main(List<String> args) async {
   DeskServer(server).register();
   final transport = McpServer.createStdioTransport().get();
   server.connect(transport);
-  await Completer<void>().future;
+  // A stdio server lives as long as its client: when the client closes
+  // the connection, the process ends with it.
+  await transport.onClose;
+  exit(0);
 }
 
 class DeskServer {

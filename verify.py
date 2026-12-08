@@ -19,7 +19,7 @@ with Server(["dart", "run", "bin/server.dart"], cwd=SERVER) as s:
     assert str(s.call("queue.state")["now"]) == "41"
 
 ap = AppPlayer()
-ap.register_server(SERVER_ID, "Front Desk", cwd=SERVER)
+ap.register_server(SERVER_ID, "Front Desk", server_dir=SERVER)
 ap.restart()
 ap.open_server(SERVER_ID)
 ap.wait_text("NOW SERVING")
